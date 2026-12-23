@@ -1,9 +1,48 @@
+# 비밀값. 견본(.env.example)만 올린다
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# DB 와 백업. 표를 만드는 backend/agent_office/db/migrations/*.sql 은 소스이므로 올린다
+backups/
+data/
+pgdata/
+*.dump
+*.backup
+*.bak
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sql.gz
+
+# 실행하면서 저장되는 파일
 workspaces/
 logs/
-backups/
-**/__pycache__/
-**/.pytest_cache/
-backend/.venv/
-frontend/node_modules/
-frontend/dist/
+*.log
+*.pid
+*.tmp
+
+# 화면에서 내려받은 대장과 기록
+*.csv
+*.jsonl
+*.xlsx
+
+# 설치하거나 빌드하면 다시 생기는 것
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+dist/
+*.tsbuildinfo
+
+# 편집기와 운영체제
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
