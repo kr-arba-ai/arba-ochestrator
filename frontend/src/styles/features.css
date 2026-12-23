@@ -1,0 +1,18 @@
+/* 업무 단계와 결과 */
+.steps { display: grid; gap: 0; } .step { padding: 14px 0; display: grid; gap: 8px; min-width: 0; } .step + .step { border-top: 1px solid var(--line); } .step > * { min-width: 0; } .step:first-child { padding-top: 0; }
+.step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .step-head button { background: none; border: 0; padding: 0; font-weight: 650; cursor: pointer; } .step-head button:hover { text-decoration: underline; } .step-head b { font-weight: 650; }
+.step-task { color: var(--ink-2); white-space: pre-line; font-size: 14px; } .step.pending, .step.skipped { opacity: .8; }
+.step.on { background: var(--brand-soft); margin-inline: -12px; padding-inline: 12px; border-radius: 8px; }
+.result { min-width: 0; } .result-cut { overflow: hidden; mask-image: linear-gradient(#000 78%, transparent); } .result-act { display: flex; gap: 4px; margin: 4px 0 0 -10px; }
+.note { white-space: pre-line; }
+/* 계획 */
+.plan { display: grid; gap: 14px; justify-items: start; } .plan ol { display: grid; gap: 18px; width: 100%; } .plan li { display: grid; gap: 7px; } .plan-no { font-weight: 700; color: var(--ink-2); min-width: 14px; }
+/* 결재 */
+.approval { display: grid; gap: 10px; padding: 14px; border: 1px solid color-mix(in srgb, var(--wait) 40%, var(--line)); border-radius: var(--radius); background: var(--surface); min-width: 0; } .approval > * { min-width: 0; }
+.approval pre { max-height: 220px; white-space: pre-wrap; } .approval-task { display: block; font-size: 14px; } .approval-act { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; } .approval-act > input { flex: 1 1 100%; } .approval-keep { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-inline-end: auto; min-height: 32px; }
+/* 여러 화면 공통 */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: space-between; align-items: center; } .search { position: relative; flex: 0 1 280px; } .search svg { position: absolute; left: 11px; top: 12px; color: var(--ink-3); } .search input { padding-inline-start: 34px !important; }
+.back { display: inline-flex; gap: 5px; align-items: center; color: var(--ink-2); text-decoration: none; font-size: 14px; } .back:hover { color: var(--ink); }
+.work-row b { display: block; font-weight: 600; } .work-row small { display: block; } .plain-button { background: none; border: 0; padding: 0; text-align: start; cursor: pointer; } .plain-button b, .plain-button small { display: block; } .plain-button b { font-weight: 600; }
+.fit { justify-self: start; } .mono { font-family: var(--mono); font-size: 14px; }
+@media (max-width: 760px) { .search { flex: 1 1 100%; } }

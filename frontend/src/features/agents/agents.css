@@ -1,0 +1,9 @@
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.person-main { display: flex; gap: 12px; align-items: center; width: 100%; padding: 14px 16px 10px; background: none; border: 0; text-align: start; cursor: pointer; border-radius: var(--radius) var(--radius) 0 0; min-width: 0; } .person-main:hover b { text-decoration: underline; } .person b, .person-main small { display: block; } .person b { font-weight: 650; }
+.person footer { display: flex; align-items: center; gap: 8px; padding: 0 8px 10px 16px; } .avatar { flex: none; } .avatar.off { filter: grayscale(.9); opacity: .7; }
+fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; } .push { margin-inline-end: auto; }
+.looks { display: flex; gap: 22px; align-items: center; } .look-label { width: 64px; flex: none; font-size: 14px; font-weight: 600; } .looks select { width: auto; }
+.swatches { display: flex; flex-wrap: wrap; gap: 7px; } .swatches button { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--surface); outline: 1px solid var(--line-strong); cursor: pointer; } .swatches button[aria-pressed="true"] { outline: 2.5px solid var(--work); }
+.recent-calls { margin-top: 24px; display: grid; gap: 8px; } .recent-calls li { display: flex; gap: 14px; justify-content: space-between; padding: 5px 0; min-width: 0; } .recent-calls small { white-space: nowrap; }
+@media (max-width: 760px) { .looks { align-items: flex-start; gap: 14px; } .swatches button { width: 34px; height: 34px; } }
+.hold { margin-bottom: 16px; }

@@ -1,0 +1,21 @@
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+:root {
+  color-scheme: light;
+  --bg: #e9edf1; --surface: #ffffff; --raised: #ffffff; --sunken: #f3f5f8; --line: #d7dde4; --line-strong: #b9c3cd;
+  --ink: #17222e; --ink-2: #4b5a69; --ink-3: #66747f;
+  --brand: #22436b; --brand-ink: #ffffff; --brand-soft: #e2eaf4;
+  --work: #1d63c9; --work-soft: #e3edfb; --wait: #955a00; --wait-soft: #fdf0d9; --bad: #bb2d2d; --bad-soft: #fbe6e5; --good: #1a7647; --good-soft: #e0f3e8;
+  --shadow: 0 1px 2px rgb(23 34 46 / .06), 0 8px 24px rgb(23 34 46 / .10);
+  --radius: 10px; --radius-s: 7px;
+  --font: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  --mono: "Cascadia Code", Consolas, ui-monospace, "D2Coding", monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11171e; --surface: #1a222b; --raised: #212b36; --sunken: #141b23; --line: #2d3945; --line-strong: #465564;
+  --ink: #e8edf2; --ink-2: #b3bfca; --ink-3: #8d9ba8;
+  --brand: #9dc1ef; --brand-ink: #0f1c2b; --brand-soft: #24364b;
+  --work: #7fb0f7; --work-soft: #1d3150; --wait: #f0b45a; --wait-soft: #3d2e14; --bad: #f58f8a; --bad-soft: #452221; --good: #6fd19c; --good-soft: #173a28;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 10px 28px rgb(0 0 0 / .4);
+}

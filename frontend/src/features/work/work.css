@@ -1,0 +1,17 @@
+.canvas { height: 300px; overflow: hidden; } .canvas.view { height: 270px; }
+.editor { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; } .editor .canvas { height: max(480px, calc(100dvh - 380px)); }
+.canvas .react-flow { --xy-background-color: var(--sunken); --xy-edge-stroke: var(--ink-3); --xy-background-pattern-dots-color: var(--line-strong); --xy-attribution-background-color: transparent; font-family: inherit; }
+.flow-step { background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; font-size: 13px; text-align: start; } .flow-step.on { border-color: var(--work); box-shadow: 0 0 0 3px var(--work-soft); }
+.flow-step.running { border-color: var(--work); } .flow-step.failed { border-color: var(--bad); } .flow-step.waiting_approval { border-color: var(--wait); }
+.flow-step p { color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 5px; line-height: 1.45; } .flow-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 24px; } .flow-head b { font-size: 14px; font-weight: 650; }
+.canvas .react-flow__handle { width: 11px; height: 11px; background: var(--surface); border: 2px solid var(--ink-3); } .canvas .react-flow__handle.connectable:hover { background: var(--work); border-color: var(--work); }
+.canvas.view .react-flow__handle { opacity: 0; }
+.after { border: 0; padding: 0; margin: 0; display: grid; gap: 5px; min-width: 0; } .after legend { font-weight: 600; font-size: 14px; padding: 0 0 5px; } .after label { display: flex; gap: 8px; align-items: center; min-width: 0; font-size: 14px; }
+.stack > details > summary { cursor: pointer; font-weight: 600; } .stack > details > div { padding-top: 14px; }
+.run-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; color: var(--ink-2); font-size: 14px; } .goal-full { white-space: pre-line; max-width: 80ch; }
+.timeline { display: grid; gap: 12px; } .timeline li { display: flex; gap: 14px; min-width: 0; } .timeline time { color: var(--ink-2); font-size: 13px; padding-top: 2px; flex: none; } .timeline b { font-weight: 650; } .timeline p { color: var(--ink-2); white-space: pre-line; font-size: 14px; }
+@media (max-width: 760px) { .canvas.view { height: 210px; } }
+@media (max-width: 960px) { .editor { grid-template-columns: minmax(0, 1fr); } .editor .canvas { height: 380px; } }
+.schedule b, .schedule small { display: block; } .schedule b { font-weight: 600; }
+.days { border: 0; padding: 0; margin: 0; display: flex; gap: 6px; flex-wrap: wrap; } .days legend { font-weight: 600; font-size: 14px; padding: 0 0 5px; }
+.days button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; font-weight: 600; color: var(--ink-2); } .days button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }

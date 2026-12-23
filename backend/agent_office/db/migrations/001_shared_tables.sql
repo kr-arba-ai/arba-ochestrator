@@ -1,0 +1,32 @@
+-- 이전 버전과 함께 쓰는 테이블. 이미 있으면 아무것도 바꾸지 않는다(새로 설치할 때만 만들어진다).
+CREATE TABLE IF NOT EXISTS public.tasks (
+  id TEXT PRIMARY KEY, goal TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'running',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(), steps JSONB);
+CREATE TABLE IF NOT EXISTS public.events (
+  id BIGSERIAL PRIMARY KEY, task_id TEXT NOT NULL, agent TEXT NOT NULL, kind TEXT NOT NULL,
+  data JSONB NOT NULL DEFAULT '{}', ts TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS events_task_idx ON public.events(task_id, id);
+CREATE TABLE IF NOT EXISTS public.workers (
+  id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, role TEXT NOT NULL DEFAULT '',
+  enabled BOOLEAN NOT NULL DEFAULT true, config JSONB NOT NULL DEFAULT '{}', pos INT NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS public.settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
+CREATE TABLE IF NOT EXISTS public.calls (
+  id BIGSERIAL PRIMARY KEY, task_id TEXT NOT NULL, worker_id TEXT NOT NULL, kind TEXT NOT NULL, model TEXT NOT NULL DEFAULT '',
+  prompt TEXT NOT NULL, answer TEXT NOT NULL DEFAULT '', tokens_in INT, tokens_out INT, cost_usd DOUBLE PRECISION,
+  duration_ms INT NOT NULL, ok BOOLEAN NOT NULL, error TEXT NOT NULL DEFAULT '', ts TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS calls_task_idx ON public.calls(task_id, id);
+CREATE TABLE IF NOT EXISTS public.rag_docs (
+  id BIGSERIAL PRIMARY KEY, source TEXT NOT NULL, path TEXT NOT NULL, title TEXT NOT NULL, content TEXT NOT NULL,
+  hash TEXT NOT NULL, meta JSONB NOT NULL DEFAULT '{}', ts TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE (source, path));
+CREATE TABLE IF NOT EXISTS public.rag_chunks (
+  id BIGSERIAL PRIMARY KEY, doc_id BIGINT NOT NULL REFERENCES public.rag_docs(id) ON DELETE CASCADE, idx INT NOT NULL,
+  text TEXT NOT NULL, tokens TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS public.eval_runs (
+  id BIGSERIAL PRIMARY KEY, label TEXT NOT NULL DEFAULT '', mock BOOLEAN NOT NULL, baseline BOOLEAN NOT NULL DEFAULT false,
+  summary JSONB NOT NULL DEFAULT '{}', ts TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS public.eval_results (
+  id BIGSERIAL PRIMARY KEY, run_id BIGINT NOT NULL REFERENCES public.eval_runs(id) ON DELETE CASCADE, case_id TEXT NOT NULL,
+  score DOUBLE PRECISION NOT NULL, passed BOOLEAN NOT NULL, details JSONB NOT NULL DEFAULT '{}',
+  duration_ms INT NOT NULL DEFAULT 0, cost_usd DOUBLE PRECISION, task_id TEXT NOT NULL DEFAULT '');
+CREATE TABLE IF NOT EXISTS public.cli_sessions (
+  task_id TEXT NOT NULL, agent TEXT NOT NULL, session_id TEXT NOT NULL, PRIMARY KEY (task_id, agent));
